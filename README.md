@@ -13,7 +13,7 @@
 1. 在 GitHub 建立新的 repository（例如 `shikoku-trip-2026`）。
 2. 把這個資料夾的檔案推上去。
 3. 到 repository 的 **Settings → Pages**，Source 選 `Deploy from a branch`，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
-4. 約 1 分鐘後網址會是 `https://<你的帳號>.github.io/shikoku-trip-2026/`。
+4. 約 1 分鐘後網站會出現在 https://paulpaulyeh.github.io/202612_SikokuTrip/
 
 ## 手機使用
 
