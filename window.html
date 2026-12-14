@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2e7d4f">
+  <meta name="robots" content="noindex">
+  <title>綠色窗口用・12/16 關西機場</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --green: #2e7d4f; --green-soft: #e6f3eb; }
+    @media (prefers-color-scheme: dark) { :root { --green: #6cc191; --green-soft: #18291f; } }
+    body { padding-bottom: 40px; }
+    .top.green { background: linear-gradient(135deg, #2e7d4f, #3c9a68 60%, #1f5f8b); }
+    .back { color: #fff; text-decoration: none; font-size: .9rem; opacity: .9; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+    .steps li { counter-increment: s; position: relative; padding: 6px 0 6px 34px; }
+    .steps li::before {
+      content: counter(s); position: absolute; left: 0; top: 6px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff;
+      font-size: .8rem; font-weight: 700; display: grid; place-items: center;
+    }
+    .ticket { border-left: 5px solid var(--green); position: relative; }
+    .ticket.optional { border-left-color: var(--muted); }
+    .ticket.done { opacity: .6; }
+    .ticket .no { font-size: .75rem; font-weight: 700; color: var(--green); }
+    .who { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 6px; margin-left: 6px; }
+    .who.both { background: var(--green-soft); color: var(--green); }
+    .who.grace { background: var(--orange-soft); color: var(--orange); }
+    .train-ja { font-size: 1.35rem; font-weight: 800; margin: 2px 0 0; }
+    .train-zh { font-size: .85rem; color: var(--muted); }
+    .route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 12px 0; text-align: center; }
+    .route .st { font-weight: 700; }
+    .route .tm { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .route .tr { font-size: .75rem; color: var(--muted); }
+    .route .arrow { font-size: 1.4rem; color: var(--muted); }
+    .seat { background: var(--green-soft); color: var(--green); font-weight: 700; border-radius: 8px; padding: 6px 10px; font-size: .92rem; }
+    .pp { font-size: .9rem; margin: 8px 0 0; }
+    .pp b { display: inline-block; min-width: 3.6em; }
+    .ja-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--sea-soft); font-size: 1.02rem; cursor: pointer; }
+    .ja-box small { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 2px; }
+    details.bk { margin-top: 10px; font-size: .9rem; }
+    details.bk summary { cursor: pointer; color: var(--sea); font-weight: 600; }
+    details.bk ul { margin: 6px 0 0; padding-left: 18px; }
+    .after { font-size: .85rem; color: var(--muted); margin: 8px 0 0; }
+    .rec { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    .rec-row { display: grid; grid-template-columns: 4.2em 1fr 1fr; gap: 6px; align-items: center; margin: 4px 0; font-size: .85rem; }
+    .rec-row input[type=text] { width: 100%; font: inherit; font-size: .9rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    .done-btn { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; }
+    .done-btn input { width: 22px; height: 22px; accent-color: var(--green); }
+    table.sum { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    table.sum th, table.sum td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: left; vertical-align: top; }
+    table.sum th { font-size: .75rem; color: var(--muted); font-weight: 600; }
+    .big-btn { display: block; width: 100%; padding: 12px; border-radius: 12px; border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 700; margin-top: 10px; }
+    .overlay { position: fixed; inset: 0; z-index: 50; background: #fff; color: #111; display: none; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); overflow: auto; }
+    .overlay.show { display: block; }
+    .overlay .close { position: sticky; top: 0; float: right; font-size: 1rem; border: 0; background: #eee; border-radius: 999px; padding: 8px 14px; }
+    .overlay .content { font-size: 1.6rem; line-height: 1.7; font-weight: 600; clear: both; padding-top: 10px; }
+    .overlay table.sum { font-size: 1.05rem; color: #111; }
+    .overlay table.sum th { color: #555; }
+    .warn { background: var(--orange-soft); border-radius: 12px; padding: 10px 14px; font-size: .9rem; margin: 10px 0; }
+    .total { font-size: 1.2rem; font-weight: 800; color: var(--green); }
+  </style>
+</head>
+<body>
+  <header class="top green">
+    <a class="back" href="index.html">‹ 回行程</a>
+    <h1>綠色窗口用</h1>
+    <p>12/16（三）關西機場站・Grace 兌換周遊券＋幫 Paul 買票</p>
+  </header>
+
+  <main>
+    <h2>📍 窗口在哪裡</h2>
+    <div class="card">
+      <div class="name">JR 關西空港站 みどりの窓口</div>
+      <ul class="note" style="padding-left:18px;margin:6px 0 0">
+        <li><b>營業 5:30–23:00</b>，有英文、中文服務人員。</li>
+        <li>從第 1 航廈：1F 入境大廳 → 搭手扶梯上 <b>2F</b> → 走連絡橋到車站。</li>
+        <li>JR 是<b>藍色</b>、南海是<b>紅色</b>；JR 在南海再過去一點，找綠色「みどりの窓口」招牌。</li>
+        <li>第 2 航廈（Peach）：先搭免費接駁巴士到第 1 航廈（約 7–9 分鐘）。</li>
+        <li>第 1 航廈 1F 另有「JR-WEST 外國旅客兌換櫃台」，只營業 8:00–20:00，而且<b>不賣一般車票</b>。晚上抵達就直接去車站的窗口。</li>
+        <li>電話：0570-00-2486</li>
+      </ul>
+      <div class="links">
+        <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=JR関西空港駅+みどりの窓口" target="_blank" rel="noopener">📍 地圖</a>
+        <a class="btn" href="https://www.westjr.co.jp/global/en/support/kansai_airport.html" target="_blank" rel="noopener">JR 官方說明</a>
+      </div>
+    </div>
+
+    <h2>🧾 要帶的東西</h2>
+    <div class="card checklist" id="bring"></div>
+
+    <h2>🪜 窗口辦理順序</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>兌換周遊券</b>：出示護照和兌換券（或預約號＋PIN＋信用卡），開始日設 <b>12/17</b>（12/17～12/23）。</li>
+        <li><b>按下方票卡順序</b>，一張一張劃位和買票。每張都要確認 Grace 的指定席和 Paul 的車票<b>座位相鄰</b>。</li>
+        <li>每完成一張，在卡片下方記下車廂和座位，然後勾「已完成」。</li>
+        <li>最後核對一次：日期、班次、2 人座位相鄰。</li>
+      </ol>
+      <div class="warn">💡 一次把所有班次給站員看：點下方「給站員看（一覽表）」，畫面會放大成日文全螢幕。</div>
+      <button class="big-btn" id="show-summary">給站員看（一覽表）🇯🇵</button>
+    </div>
+
+    <h2>🎫 一張一張辦</h2>
+    <div id="tickets"></div>
+
+    <h2>💴 Paul 預估車資</h2>
+    <div class="card">
+      <table class="sum" id="paul-cost"></table>
+      <p class="after">票價是 2026/12 查到的參考價，以窗口實收為準。Paul 沒有學生折扣。</p>
+    </div>
+
+    <h2>🗣️ 給站員看的日文</h2>
+    <p class="after" style="margin:0 4px 8px">點一下會全螢幕放大。</p>
+    <div id="phrases"></div>
+
+    <h2>ℹ️ 周遊券重點</h2>
+    <div class="card">
+      <ul class="note" style="padding-left:18px;margin:0">
+        <li>正式名稱：<b>瀨戶內地區鐵路周遊券</b>（Setouchi Area Pass），7 日券，大人 22,000 円。</li>
+        <li>資格：外國護照＋<b>短期滯在</b>。乘車時要能出示護照。</li>
+        <li>普通車指定席不限次數；第 7 次起要到窗口劃（這次最多 5 張，沒問題）。</li>
+        <li>包含：HARUKA、山陽新幹線（可搭 のぞみ・みずほ）、マリンライナー、いしづち、宇和海、松山→廣島渡輪、廣島港新線巴士、JR 宮島渡輪（另付宮島訪問稅 100 円）。</li>
+        <li><b>不包含</b>：直島渡輪、廣島機場利木津巴士、廣島路面電車、綠色車廂。</li>
+        <li>兌換後，開始日和期間都不能改。</li>
+      </ul>
+      <div class="links">
+        <a class="btn" href="https://www.westjr.co.jp/travel-information/tc/tickets-passes/other/setouchi/" target="_blank" rel="noopener">官方說明（繁中）</a>
+        <a class="btn" href="https://www.westjr.co.jp/travel-information/tc/assets/img/tickets-passes/other/setouchi_map.jpg" target="_blank" rel="noopener">適用範圍地圖</a>
+      </div>
+    </div>
+
+    <button id="reset" class="ghost">清除這頁的勾選和座位紀錄</button>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <button class="close" id="ov-close">✕ 關閉</button>
+    <div class="content" id="ov-content"></div>
+  </div>
+
+  <script src="window.js"></script>
+  <script>
+  (function () {
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const KEY = "shikoku2026-window";
+    const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+    const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+    const BRING = [
+      "Grace 護照正本（要有入境資料／短期滯在）",
+      "周遊券兌換券，或線上購買的預約號＋4 位數 PIN＋付款的信用卡",
+      "Paul 付款用的信用卡或現金",
+      "這一頁（截圖備份也可以）",
+    ];
+    $("#bring").innerHTML = BRING.map((b, i) =>
+      `<label><input type="checkbox" data-k="bring${i}" ${st["bring" + i] ? "checked" : ""}><span>${esc(b)}</span></label>`).join("");
+
+    $("#tickets").innerHTML = TICKETS.map((t, i) => {
+      const both = t.who === "both";
+      const rec = (p, label) => `<div class="rec-row"><b>${label}</b>
+        <input type="text" placeholder="車廂 号車" data-k="${t.id}-${p}-car" value="${esc(st[t.id + "-" + p + "-car"] || "")}">
+        <input type="text" placeholder="座位 例 5A" data-k="${t.id}-${p}-seat" value="${esc(st[t.id + "-" + p + "-seat"] || "")}"></div>`;
+      return `<div class="card ticket ${t.optional ? "optional" : ""} ${st[t.id + "-done"] ? "done" : ""}" id="${t.id}">
+        <div class="no">第 ${i + 1} 張・${esc(t.date)}${t.pending ? "・待決定" : t.optional ? "・可選" : ""}
+          <span class="who ${both ? "both" : "grace"}">${both ? "2 人並排" : "只有 Grace"}</span></div>
+        ${t.pending ? `<div class="warn" style="margin:6px 0">${esc(t.pending)}</div>` : ""}
+        <div class="train-ja">${esc(t.train)}</div>
+        <div class="train-zh">${esc(t.trainZh)}</div>
+        <div class="route">
+          <div><div class="st">${esc(t.from)}</div><div class="tm">${esc(t.fromTime)}</div><div class="tr">${esc(t.fromTrack)}</div></div>
+          <div class="arrow">➔</div>
+          <div><div class="st">${esc(t.to)}</div><div class="tm">${esc(t.toTime)}</div><div class="tr">${esc(t.toTrack)}</div></div>
+        </div>
+        <div class="seat">💺 ${esc(t.seat)}</div>
+        <p class="pp"><b>Grace</b>${esc(t.graceNote)}</p>
+        <p class="pp"><b>Paul</b>${esc(t.paulNote)}${t.paulPrice ? `<br><span class="after">💴 ${esc(t.paulPrice)}</span>` : ""}</p>
+        <div class="ja-box" data-ja="${esc(t.ja)}"><small>給站員看（點一下放大）</small>${esc(t.ja)}</div>
+        <details class="bk"><summary>客滿時的備案班次</summary><ul>${t.backups.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></details>
+        ${t.after ? `<p class="after">ℹ️ ${esc(t.after)}</p>` : ""}
+        <div class="rec">
+          ${rec("g", "Grace")}
+          ${both ? rec("p", "Paul") : ""}
+          <label class="done-btn"><input type="checkbox" data-k="${t.id}-done" ${st[t.id + "-done"] ? "checked" : ""}>已完成</label>
+        </div>
+      </div>`;
+    }).join("");
+
+    // Paul 車資
+    const costs = TICKETS.filter((t) => t.paulPrice && !t.pending);
+    const nums = costs.map((t) => parseInt(t.paulPrice.replace(/,/g, "").match(/(\d+)/)[1], 10));
+    $("#paul-cost").innerHTML = costs.map((t, i) =>
+      `<tr><td>${esc(t.date)}</td><td>${esc(t.train)}${t.optional || /可省略/.test(t.paulPrice) ? "（可選）" : ""}</td><td style="text-align:right">${nums[i].toLocaleString()} 円</td></tr>`).join("") +
+      `<tr><td colspan="2"><b>合計（全部都劃）</b></td><td style="text-align:right" class="total">${nums.reduce((a, b) => a + b, 0).toLocaleString()} 円</td></tr>`;
+
+    $("#phrases").innerHTML = PHRASES.map((p) =>
+      `<div class="card ja-box" data-ja="${esc(p.ja)}" style="margin:8px 0"><small>${esc(p.zh)}</small>${esc(p.ja)}</div>`).join("");
+
+    // 輸入與勾選
+    document.addEventListener("input", (e) => {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (!k) return;
+      st[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+      save();
+      if (k.endsWith("-done")) e.target.closest(".ticket").classList.toggle("done", e.target.checked);
+    });
+
+    // 全螢幕放大
+    const ov = $("#overlay"), ovc = $("#ov-content");
+    const open = (html) => { ovc.innerHTML = html; ov.classList.add("show"); document.body.style.overflow = "hidden"; };
+    $("#ov-close").onclick = () => { ov.classList.remove("show"); document.body.style.overflow = ""; };
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".ja-box");
+      if (b) open(esc(b.dataset.ja));
+    });
+    $("#show-summary").onclick = () => open(
+      `<div style="font-size:1.1rem;margin-bottom:8px">2名で旅行します。1名は瀬戸内エリアパス（開始日 12/17）、もう1名は切符を購入します。すべて<b>2人並びの席</b>でお願いします。</div>
+      <table class="sum"><tr><th>日付</th><th>列車</th><th>区間・時刻</th><th>人数</th></tr>${TICKETS.filter((t) => !t.pending).map((t) =>
+        `<tr><td>${esc(t.date)}</td><td><b>${esc(t.train)}</b>${t.optional ? "<br><small>（できれば）</small>" : ""}</td><td>${esc(t.from)} ${esc(t.fromTime)}<br>→ ${esc(t.to)} ${esc(t.toTime)}</td><td>${t.who === "both" ? "2名<br><small>パス1＋切符1</small>" : "1名<br><small>パス</small>"}</td></tr>`).join("")}</table>`);
+
+    $("#reset").onclick = () => {
+      if (!confirm("確定要清除這頁的所有勾選和座位紀錄嗎？")) return;
+      localStorage.removeItem(KEY); location.reload();
+    };
+  })();
+  </script>
+</body>
+</html>

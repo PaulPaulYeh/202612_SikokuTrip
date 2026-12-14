@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5f8b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="四國旅">
+  <meta name="robots" content="noindex">
+  <title>10周年四國旅</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="trip-title"></h1>
+    <p id="trip-sub"></p>
+    <div id="today-banner" class="banner" hidden></div>
+    <a class="window-link" href="window.html">🎫 綠色窗口用頁面（12/16 劃位＋買票）›</a>
+  </header>
+
+  <main>
+    <section id="tab-days" class="tab active">
+      <nav id="day-chips" class="chips" aria-label="日期"></nav>
+      <div id="days"></div>
+    </section>
+
+    <section id="tab-hotels" class="tab">
+      <h2>住宿</h2>
+      <div id="hotels"></div>
+    </section>
+
+    <section id="tab-transport" class="tab">
+      <h2>預約資料</h2>
+      <div id="reservations"></div>
+      <div id="drive-link" class="link-list"></div>
+      <h2>交通與票券</h2>
+      <ul id="transport-notes" class="notes-box"></ul>
+      <h3>每日車次／船班</h3>
+      <div id="transport-list"></div>
+      <h3>訂票與時刻表</h3>
+      <div id="transport-links" class="link-list"></div>
+    </section>
+
+    <section id="tab-lists" class="tab">
+      <h2>清單</h2>
+      <div id="checklists"></div>
+      <button id="reset-checks" class="ghost">清除所有勾選</button>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="分頁">
+    <button data-tab="days" class="active"><span>🗓️</span>行程</button>
+    <button data-tab="hotels"><span>🏨</span>住宿</button>
+    <button data-tab="transport"><span>🎫</span>交通</button>
+    <button data-tab="lists"><span>✅</span>清單</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
