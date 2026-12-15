@@ -60,8 +60,18 @@ const DAYS = [
       },
       {
         t: "11:30–13:00", title: "午餐：神戶牛排 TANRYU（已訂位）", important: true,
-        notes: ["Kobe Beef TANRYU 三宮店（生田新道ビル 1 樓）。", "11:30 訂位，建議提前 10～15 分鐘抵達。"],
+        notes: [
+          "Kobe Beef TANRYU 三宮店（生田新道ビル 1 樓，阪急神戸三宮站西口步行 1 分）。",
+          "11:30 訂位，建議提前 10～15 分鐘抵達。午餐沒有服務費（17:00 後加 5%）。",
+          "想點的（每人，含稅）：",
+          "① 最便宜：神戶牛赤身牛排 110g ¥4,235，午餐免費附 Set A（沙拉＋湯＋白飯）。",
+          "② 套餐：Kobe Beef Standard Course 7 道 ¥5,280（神戶牛壽司 1 貫、兵庫蔬菜沙拉、鐵板赤身牛排 100g、季節烤蔬菜、有機白飯、神戶牛湯、雪酪）。",
+          "升級：Tasting Course ¥7,480（赤身 50g＋稀少部位 50g 兩種吃比較）。",
+          "點餐日文：「スタンダードコース（5,280円）を2つお願いします。」",
+          "可刷卡、交通 IC 卡、PayPay。",
+        ],
         map: "https://maps.app.goo.gl/Y27X8j9KCxn6gnJX9",
+        links: [["官網菜單", "https://www.koubegyuu.com/zh-tw/restaurants/tanryu-sannomiya/"]],
       },
       {
         t: "13:15–17:30", title: "神戶市區下午行程",
