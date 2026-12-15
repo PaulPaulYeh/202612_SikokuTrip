@@ -1,5 +1,5 @@
 // 離線快取：先用網路拿最新版，沒網路時用快取
-const CACHE = "shikoku2026-v6";
+const CACHE = "shikoku2026-v7";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png", "window.html", "window.js"];
 
 self.addEventListener("install", (e) => {
