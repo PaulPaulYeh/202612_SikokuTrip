@@ -41,7 +41,7 @@ const DAYS = [
     ],
   },
   {
-    date: "2026-12-17", dow: "四", city: "神戶", title: "神戶牛排・異人館・夜景",
+    date: "2026-12-17", dow: "四", city: "神戶", title: "神戶牛排・元町南京町・夜景",
     hotel: "KOKO HOTEL 神戸三宮",
     items: [
       {
@@ -79,19 +79,20 @@ const DAYS = [
         links: [["官網菜單", "https://www.koubegyuu.com/zh-tw/restaurants/tanryu-sannomiya/"]],
       },
       {
-        t: "13:15–17:30", title: "神戶市區下午行程",
+        t: "13:15–17:30", title: "神戶市區下午：元町商店街＆南京町",
         notes: [
-          "北野異人館街：3 館套票 1,540 日圓/人。",
-          "Yuko 推薦：廢棄屋社區聚落（西村組）／Bison Gallery、竹中大工道具館、神戶元町商店街。",
+          "元町商店街：從 JR 元町站往西延伸約 1.2 公里的有頂棚老商店街，下雨也好逛，有老舖、咖啡店、雜貨和甜點。",
+          "南京町（神戶中華街）：就在元町商店街南側，長安門一帶，邊走邊吃小籠包、豚饅頭等點心。",
+          "交通：從三宮步行約 10～15 分鐘；或搭 JR 一站到元町站（Grace 周遊券可搭）。",
+          "時間夠的話：北野異人館街（3 館套票 1,540 日圓/人）、竹中大工道具館。",
           "下午茶：觀音屋起司蛋糕或神戶布丁。",
         ],
         links: [
-          ["異人館官網", "https://kobe-ijinkan.net/md/"],
-          ["Bison Gallery", "https://www.google.com/maps/search/?api=1&query=Bison+Gallery+Kobe"],
-          ["西村組", "https://nishimura-gumi.net/news/"],
-          ["竹中大工道具館", "https://maps.app.goo.gl/tTN2L6LZEzaFifnG9"],
           ["元町商店街", "https://www.feel-kobe.jp/tw/attractions/detail_1049.html"],
           ["元町散步路線", "https://maps.app.goo.gl/KRKkyQu2yLdLWg5D8"],
+          ["南京町地圖", "https://www.google.com/maps/search/?api=1&query=南京町+神戸"],
+          ["異人館官網", "https://kobe-ijinkan.net/md/"],
+          ["竹中大工道具館", "https://maps.app.goo.gl/tTN2L6LZEzaFifnG9"],
         ],
       },
       {
